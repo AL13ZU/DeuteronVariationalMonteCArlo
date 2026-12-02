@@ -1,0 +1,121 @@
+
+
+import numpy as np
+import Functions as f
+import pyblock 
+
+
+
+#PArameters
+
+alpha = 0.1
+
+alg = "Opt_r" #Parameter to control witch script I am using
+
+r_ini = np.array([1/np.sqrt(2 *alpha),1/np.sqrt(2 *alpha),1/np.sqrt(2 *alpha)])  #Initial vector of Metropolis random walk algorithm. 
+
+b = 0
+kappa = 0
+
+s_siz = 2 #Step size 
+
+Steps = 300000 #Number of steps in wich I do measures
+
+Eq_percentaje = 15 # Wich percentaje of steps 
+mode = "g"
+
+k = 5  #Optimul k (remember block size is 2^k)
+
+def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I convert this into a function to use it in the alpha optimization
+
+    #Lists AND AUXILIAR VARIABLES to store measures
+    Energy = np.empty(Steps, dtype=float)
+    Acceptance = np.empty(Steps, dtype=float)
+    Distance = np.empty((Steps, 3), dtype=float)
+    S_acc = 0 #Steps accepted
+    Steps_eq = Steps *Eq_percentaje //100 #Steps to reach equilibrium. 15%
+
+    #METROPOLIS ALGORITHM 
+
+    ## FIRST I SHOULD CHECK THAN IN THE INITIAL STATE THE WAVEFUNCTION IS NOT TOO SMALL
+
+
+    #FIRST I DO EQUILIBRIUM STEPS. APROX 15% OF TOTAL STEPS WITHOUT MEASURES
+    for i in range(Steps_eq):
+
+        r_prop = r_ini + f.delta_f(s_siz) #I porpose this vector
+
+        #Calculate module of wavefunction
+        w_old = f.wavefunction_f(r_ini, alpha, mode,b,kappa)
+        w_new = f.wavefunction_f(r_prop, alpha, mode,b,kappa)
+
+        Mod_new = w_new*w_new
+        Mod_old = w_old*w_old
+
+        #Calculate ratio
+        ratio = Mod_new / Mod_old
+
+        #METROPOLIS QUESTION: If ratio > 1 accept change, if not accept with certain porb (accept all changes that imporve porbability and some changes that made it worse)
+        if ratio > 1:
+            r_ini = r_prop #Accept
+        elif ratio>f.rng.uniform(0,1):
+            r_ini = r_prop #Accept
+
+        
+        #NOW I DO THE MEASURES
+
+    for i in range(Steps):
+
+         r_prop = r_ini + f.delta_f(s_siz) #I porpose this vector
+
+         #Calculate module of wavefunction
+         w_old = f.wavefunction_f(r_ini, alpha, mode,b, kappa)
+         w_new = f.wavefunction_f(r_prop, alpha, mode,b, kappa)
+
+         Mod_new = w_new*w_new
+         Mod_old = w_old*w_old
+
+         #Calculate ratio
+         ratio = Mod_new / Mod_old
+
+         #METROPOLIS QUESTION: If ratio > 1 accept change, if not accept with certain porb (accept all changes that imporve porbability and some changes that made it worse)
+         if ratio > 1:
+            r_ini = r_prop #Accept
+            S_acc += 1 #Update number of steps accepted
+         elif ratio>f.rng.uniform(0,1):
+             r_ini = r_prop #Accept
+             S_acc += 1
+
+         #MEASURE ENERGY   (does not mind if change was accepted or not)
+         Energy[i] = f.energy(alpha,r_ini, mode, b,kappa)
+         Acceptance[i] = S_acc / (i+1) #I store acceptance. I sum 1 to i because it starts in 0 in the first step
+         Distance[i] = r_ini
+    return Energy, Acceptance, Distance
+
+
+
+
+if __name__ == "__main__":
+    Energy, Acceptance, Distance = Metropolis(alpha, r_ini,b,k, s_siz, Steps, Eq_percentaje, mode)
+
+    #PLOT AND TREATMENT OF RESULTS
+
+    f.plot_energy(Energy, Steps, alpha,alg) #I plot energy to see if I have reached equilibrium
+    f.plot_acceptance(Acceptance, Steps, alpha,alg) #I plot acceptance to see if it is between 40 and 60 %
+
+
+    #I do the block analysis with pyblock
+
+    E_block = pyblock.blocking.reblock(Energy)
+    f.plot_blockAnalysis(E_block,alpha,alg) #Plot of the error in function of the block size to stimate the optimun
+
+    #THe final result is the energy and error of the block analisys with the block size that converges
+    e = 3 * f.C * alpha - f.V0 * ((2 * alpha) / (2 * alpha + f.R0**-2)) ** (3 / 2)
+
+    print(
+        "Estimated energy:", E_block[k].mean,
+        "+/-", E_block[k].std_err,
+        "with alpha =", alpha, "\n",
+
+        "Analitical energy:", e
+    )

@@ -1,0 +1,15 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+#PDF
+PDF/
+
+
+# Generated plots
+AcceptancePlot_*.png
+BlockAnalisys_*.png
+EnrgyPlot_*.png
+EvsAlpha.png

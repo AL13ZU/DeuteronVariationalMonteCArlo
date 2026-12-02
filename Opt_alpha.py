@@ -1,0 +1,62 @@
+import numpy as np
+import Functions as f
+import Metropolis as m
+import pyblock 
+
+
+#PArameters
+
+alpha_ini = 0.01
+alpha_end = 1
+AlphaLoop_steps = 100
+
+alg = "Opt_alpha" #Parameter to control witch script I am using
+
+
+
+M_steps = 50000
+
+mode = "g"
+
+show_theoretical = True
+
+
+#Auxiliar variables
+
+alpha = np.linspace(alpha_ini, alpha_end, AlphaLoop_steps)
+
+Energy_alpha = np.empty(len(alpha)) #Store info of energy of each alpha
+Error_Energy_alpha = np.empty(len(alpha)) #Store error
+
+#I use same variables than in optimization of r with only one alpha bcs in metropolis.py I am reaching correctly to equilibrium with this parameters
+Eq_percentaje = 15 # Wich percentaje of steps 
+
+
+b_ini = 0 #I put this so variables are declared when calling metropolis
+k_ini = 0
+b_step = 0.1
+k_step = 0.1
+
+
+
+
+#LOOP TO OPTIMIZE ALPHA
+for i, a in enumerate(alpha): #I change alpha, and see optimun energy for that alpha, then change alpha again and find optimun and iterate
+
+    r_ini = np.array([1/np.sqrt(2 *a),1/np.sqrt(2 *a),1/np.sqrt(2 *a)])  #I use same vector used in optimization with only one alpha bcs the termalization worked correctly
+    s_siz = 0.75 / np.sqrt(a)
+    Energy, Acceptance, Distance = m.Metropolis(a, r_ini,b_ini,k_ini,s_siz,M_steps,Eq_percentaje, mode) #I calculate metropolis
+
+    print(len(Energy))
+    print("Iteration", i)
+
+    # I measure energy with the block treatment bcs correlation variables
+    E_block = pyblock.blocking.reblock(Energy)
+
+    k = pyblock.blocking.find_optimal_block(M_steps, E_block) #I automaticly calculate optimal k instead of doing it manualy 
+    k_opt = int(k[0])
+
+    Energy_alpha[i] =  E_block[k_opt].mean
+    Error_Energy_alpha[i] = E_block[k_opt].std_err
+
+f.plot_EvsAlpha(Energy_alpha, Error_Energy_alpha, alpha, show_theoretical)
