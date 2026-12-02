@@ -8,8 +8,8 @@ import Metropolis as m
 b_ini = 0.01 #Not start in 0 bcs then I will have singulatities in energy if r = 0
 k_ini = 0.01
 
-b_end = 20
-k_end = 20
+b_end = 2
+k_end = 2
 
 N_b_changes = 10  #Number of times I change variables (Number of steps in loop)
 N_k_changes = 10
@@ -19,7 +19,6 @@ M_steps = 50000
 
 mode = "k"
 
-show_theoretical = True
 
 
 #Auxiliar variables
@@ -49,7 +48,6 @@ for i, kappa in enumerate(kappa_vals): #Use enumerate to keep track of kappa val
         r_ini = np.array([s_siz, 0.0, 0.0])  #I start in a point where wavefunction is not small
         E, Acceptance, Distance = m.Metropolis(0, r_ini,b, kappa,s_siz,M_steps,Eq_percentaje,mode)
 
-        #print("Hello" ,np.size(E))
 
         # Calculate errors as in opt alpha
         E_block = pyblock.blocking.reblock(E)
@@ -71,10 +69,20 @@ for i, kappa in enumerate(kappa_vals): #Use enumerate to keep track of kappa val
 
 
 
-#I find the lowest energy point to focus a more detailed anlysis there
-best_i, best_j = np.unravel_index(np.argmin(Energy), Energy.shape)
+#I find where energy is negative to then focus the search in there
+neg_mask = (Energy -Error) < 0 #I create bolean condition of vauel wich the possible enrgy can be less than 0
 
-print(
-    f"\nMinimun in: kappa = {kappa_vals[best_i]:.3f}, b = {b_vals[best_j]:.3f}, "
-    f"E = {Energy[best_i, best_j]:.4f} +/- {Error[best_i, best_j]:.4f} MeV"
-)
+if np.any(neg_mask):
+    neg_i, neg_j = np.where(neg_mask) #Get indexes that satisfy energy negative
+
+    kappa_neg = kappa_vals[neg_i]
+    b_neg = b_vals[neg_j]
+
+    print( #I print the region in which energy is negative
+        f"\nNegative energy region (E < 0): "
+        f"kappa in [{kappa_neg.min():.3f}, {kappa_neg.max():.3f}], "
+        f"b in [{b_neg.min():.3f}, {b_neg.max():.3f}] "
+        f"({np.sum(neg_mask)} grid points)"
+    )
+else:
+    print("\nNo negative energy points found in the current (kappa, b) grid.")

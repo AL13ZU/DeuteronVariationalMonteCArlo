@@ -59,4 +59,7 @@ for i, a in enumerate(alpha): #I change alpha, and see optimun energy for that a
     Energy_alpha[i] =  E_block[k_opt].mean
     Error_Energy_alpha[i] = E_block[k_opt].std_err
 
+    print(f"alpha={a:.2f} | acc={Acceptance[M_steps//2]:.2f} ) #I print the acceptance in each step. As acceptance in long run is almost constant I select a value of accceptance array in the mid of the metropolis simulation
+
+
 f.plot_EvsAlpha(Energy_alpha, Error_Energy_alpha, alpha, show_theoretical)

@@ -18,13 +18,19 @@ def delta_f (s_size):
 
 #WAVEFUNCTION
 
-def wavefunction_f (r, alpha, mode = "g" , b = 0 , k = 0):
-    mod = np.linalg.norm(r)
-    """Input, r , alpha,  mode (g gaussian function, any other thing gives other function), k. b """
+def ratio (r_ini, r_prop, alpha, mode = "g" , b = 0 , k = 0):
+    """Input, r_ini, r_prop , alpha,  mode (g gaussian function, any other thing gives other function), k. b """
+
+    r2_ini = np.dot(r_ini, r_ini) #Calculate module squared
+    r2_prop = np.dot(r_prop, r_prop)
+
+    
     if mode == "g":
-        return np.exp(- alpha * mod*mod)
-    else:
-        return np.exp(- k * np.sqrt(mod*mod + (b*b)))
+        return np.exp( alpha * 2*(r2_ini - r2_prop)) #I use properties of exponentials to not compute separate exponentials
+    else:   
+        b2 = b*b                                                               #but to sibstract exponent and then do exp to prevent underflow
+        return np.exp( k *2* (np.sqrt(r2_ini + (b2))- np.sqrt(r2_prop + (b2))))
+    
 
 
 def energy (alpha, r, mode = "g" , b = 0, k = 0):

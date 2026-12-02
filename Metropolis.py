@@ -10,7 +10,7 @@ import pyblock
 
 alpha = 0.1
 
-alg = "Opt_r" #Parameter to control witch script I am using
+alg = "Trial" #Parameter to control witch script I am using
 
 r_ini = np.array([1/np.sqrt(2 *alpha),1/np.sqrt(2 *alpha),1/np.sqrt(2 *alpha)])  #Initial vector of Metropolis random walk algorithm. 
 
@@ -19,7 +19,7 @@ kappa = 0
 
 s_siz = 2 #Step size 
 
-Steps = 300000 #Number of steps in wich I do measures
+Steps = 30000 #Number of steps in wich I do measures
 
 Eq_percentaje = 15 # Wich percentaje of steps 
 mode = "g"
@@ -45,15 +45,22 @@ def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I con
 
         r_prop = r_ini + f.delta_f(s_siz) #I porpose this vector
 
-        #Calculate module of wavefunction
-        w_old = f.wavefunction_f(r_ini, alpha, mode,b,kappa)
-        w_new = f.wavefunction_f(r_prop, alpha, mode,b,kappa)
+        
+        # #Calculate module of wavefunction
+        # w_old = f.wavefunction_f(r_ini, alpha, mode,b,kappa)
+        # w_new = f.wavefunction_f(r_prop, alpha, mode,b,kappa)
 
-        Mod_new = w_new*w_new
-        Mod_old = w_old*w_old
+        # Mod_new = w_new*w_new
+        # Mod_old = w_old*w_old
 
-        #Calculate ratio
-        ratio = Mod_new / Mod_old
+        # #Calculate ratio
+        # ratio = Mod_new / Mod_old
+        # ""
+
+        #I CALCULATE RATIO SUBSTRACTING EXPONENTS TO PREVENT UNDERFLOW
+    
+        ratio = f.ratio(r_ini,r_prop,alpha,mode,b,kappa)
+
 
         #METROPOLIS QUESTION: If ratio > 1 accept change, if not accept with certain porb (accept all changes that imporve porbability and some changes that made it worse)
         if ratio > 1:
@@ -68,15 +75,10 @@ def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I con
 
          r_prop = r_ini + f.delta_f(s_siz) #I porpose this vector
 
-         #Calculate module of wavefunction
-         w_old = f.wavefunction_f(r_ini, alpha, mode,b, kappa)
-         w_new = f.wavefunction_f(r_prop, alpha, mode,b, kappa)
-
-         Mod_new = w_new*w_new
-         Mod_old = w_old*w_old
-
-         #Calculate ratio
-         ratio = Mod_new / Mod_old
+         #I CALCULATE RATIO SUBSTRACTING EXPONENTS TO PREVENT UNDERFLOW
+             
+         ratio = f.ratio(r_ini,r_prop,alpha,mode,b,kappa)
+         
 
          #METROPOLIS QUESTION: If ratio > 1 accept change, if not accept with certain porb (accept all changes that imporve porbability and some changes that made it worse)
          if ratio > 1:
@@ -96,7 +98,7 @@ def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I con
 
 
 if __name__ == "__main__":
-    Energy, Acceptance, Distance = Metropolis(alpha, r_ini,b,k, s_siz, Steps, Eq_percentaje, mode)
+    Energy, Acceptance, Distance = Metropolis(alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode)
 
     #PLOT AND TREATMENT OF RESULTS
 
