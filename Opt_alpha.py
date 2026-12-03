@@ -4,17 +4,17 @@ import Metropolis as m
 import pyblock 
 
 
-#PArameters
+#PArametersm 
 
-alpha_ini = 0.01
-alpha_end = 1
-AlphaLoop_steps = 100
+alpha_ini = 0.07
+alpha_end = 0.14
+AlphaLoop_steps = 250
 
-alg = "Opt_alpha" #Parameter to control witch script I am using
+alg = "Opt_alpha_zoom" #Parameter to control witch script I am using
 
 
 
-M_steps = 50000
+M_steps = 100000
 
 mode = "g"
 
@@ -59,7 +59,11 @@ for i, a in enumerate(alpha): #I change alpha, and see optimun energy for that a
     Energy_alpha[i] =  E_block[k_opt].mean
     Error_Energy_alpha[i] = E_block[k_opt].std_err
 
-    print(f"alpha={a:.2f} | acc={Acceptance[M_steps//2]:.2f} ) #I print the acceptance in each step. As acceptance in long run is almost constant I select a value of accceptance array in the mid of the metropolis simulation
+    print (f"alpha={a:.2f} | acc={Acceptance[M_steps//2]:.2f}" ) #I print the acceptance in each step. As acceptance in long run is almost constant I select a value of accceptance array in the mid of the metropolis simulation
 
 
 f.plot_EvsAlpha(Energy_alpha, Error_Energy_alpha, alpha, show_theoretical)
+
+best_i = np.argmin(Energy_alpha)
+
+print(f"Best alpha is: {alpha[best_i]} with energy {Energy_alpha[best_i]} +/- { Error_Energy_alpha[best_i]} " )

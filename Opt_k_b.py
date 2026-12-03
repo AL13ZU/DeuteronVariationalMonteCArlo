@@ -6,16 +6,16 @@ import Metropolis as m
 
 
 b_ini = 0.01 #Not start in 0 bcs then I will have singulatities in energy if r = 0
-k_ini = 0.01
+k_ini = 0.256
 
 b_end = 2
-k_end = 2
+k_end = 1.116
 
-N_b_changes = 10  #Number of times I change variables (Number of steps in loop)
+N_b_changes = 20  #Number of times I change variables (Number of steps in loop)
 N_k_changes = 10
 
 
-M_steps = 50000
+M_steps = 100000
 
 mode = "k"
 
@@ -69,8 +69,8 @@ for i, kappa in enumerate(kappa_vals): #Use enumerate to keep track of kappa val
 
 
 
-#I find where energy is negative to then focus the search in there
-neg_mask = (Energy -Error) < 0 #I create bolean condition of vauel wich the possible enrgy can be less than 0
+#I find where energy is negative or with lower values to then focus the search in there
+neg_mask = (Energy -Error +0.9) < 0 #I create bolean condition of vauel wich the possible enrgy can be less than 0
 
 if np.any(neg_mask):
     neg_i, neg_j = np.where(neg_mask) #Get indexes that satisfy energy negative
@@ -86,3 +86,16 @@ if np.any(neg_mask):
     )
 else:
     print("\nNo negative energy points found in the current (kappa, b) grid.")
+
+
+
+
+best_i, best_j = np.unravel_index(np.argmin(Energy), Energy.shape) #I find the minimun indexes
+
+print(
+
+f"\nMinimun in: kappa = {kappa_vals[best_i]:.3f}, b = {b_vals[best_j]:.3f}, "
+
+f"E = {Energy[best_i, best_j]:.4f} +/- {Error[best_i, best_j]:.4f} MeV"
+
+)

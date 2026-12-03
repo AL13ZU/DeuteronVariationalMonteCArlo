@@ -88,11 +88,11 @@ def plot_acceptance(Acceptance, Steps, alpha,alg):
     plt.savefig(f"AcceptancePlot_alpha_{alpha}_{alg}.png", dpi=300, bbox_inches="tight") 
     plt.close()
 
-def plot_EvsAlpha(Energy, E_errors, alpha, show_theoretical = False):
+def plot_EvsAlpha(Energy, E_errors, alpha, show_theoretical = False, alg = ""):
     """ Input: Energy measures, errors in energy, alpha array and True or False depending if you want to see theoretical cirve or not"""
 
 
-    plt.errorbar(alpha,Energy,E_errors, fmt="o-", capsize=3, label="VMC")
+    plt.errorbar(alpha,Energy,E_errors, fmt="o-", mfc="crimson", mec="crimson", capsize=3, label="VMC")
 
     if show_theoretical == True: #Show theoretical curve
         alphaSpace = np.linspace(alpha[0], alpha[-1],1000)
@@ -104,5 +104,5 @@ def plot_EvsAlpha(Energy, E_errors, alpha, show_theoretical = False):
     plt.ylabel("Energy")
     plt.title(f"Change in energy with alpha")
     plt.grid(True, alpha=0.3)
-    plt.savefig(f"EvsAlpha.png", dpi=300, bbox_inches="tight") 
+    plt.savefig(f"EvsAlpha_{alg}.png", dpi=300, bbox_inches="tight") 
     plt.close()

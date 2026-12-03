@@ -11,7 +11,29 @@ USO CORRELATED SAMPLING
 PODRIA CALCULAR EL RATIO RESTANDO EXPONENTES VERDAD EN VEZ DE HACER LA DIVISION DE LAS EXPONENCIALES NO????
 
 
+Best alpha is: 0.1245381526104418 with energy -0.07390199875972775 +/- 0.08388509815273736 
 
+
+Hago correlated sampling para reducir el ruido. Calculo las r con un alpha0 (metropolis solo en ese 
+alpha 0 y luego uso esas r que obtengo con los otros alpha para medir la energia) y multiplico por el RATIO
+de wavefunction porbabilities.
+En correlated sampling tener en cuenta N_eff[i] = 1.0 / np.sum(w_norm**2): Checking $N_{\text{eff}} = \frac{(\sum w_n)^2}{\sum w_n^2}$ tells you how many independent-equivalent samples remain after reweighting. Across $\alpha \in [0.07, 0.14]$ with $\alpha_0 = 0.105$, $N_{\text{eff}} / N$ stays above 60%, so the curve is rock-solid. If you ever sweep a very wide range where $N_{\text{eff}} / N$ drops below 10–20%, re-center $\alpha_0$ at the new minimum and repeat once.
+NO CALCULO EL OMEGA DE LA ECUACION PORQUE LO PUNTOS RI YA ESTAN GENERADOS SEGUN ONEGA
+EL W EN MI CODIGO ES LA FRACCION
+
+EN MI CODE ESTOY CALCULANDO CADA TERMINO DE LA FRACCION DE LA FORMULA, ESTO ES W1*e1 / W TOTAL Y LUEGO AL SUMAR TODOS OBTENGO LA MEDIA
+
+USO CORRELATED SOLO PARA VER MEJOR EL MINIMO Y LUEGO USO EL NORMAL
+
+LLAMAR A PYBLOCK EN CORRELATED MEJOR ASI Z = M_steps * w_norm * (aux_E - E_mean)
+    E_block = pyblock.blocking.reblock(Z)ºººººº
+
+SERIA MAS EFECTIVO PRECALCULAR CUANDO SE PUEDA MODULOS DE LAS DISTANCIAS FUERA DEL BUCLE
+
+
+PROCESO, VEO CON LA OPTIMIZACION DE ALPHA SI FUNCIONA BIEM, OPTIMIZAO ALHPA CON AL ENETGI NORMAL U VEO EL MINIMO,
+HAGO ZOOM EN EL MINIMO Y HAY MUCHO RUIDO ENTONCES HAGO CORRELATED PARA HAYAR EL MINIMO Y LUEGO HAGO UNA RUN NORMAL OPTIMIZANDO
+R CON ESE MUSMO ALPHA
 
 
 ALGORITMO CON MAS DE UN WALKER

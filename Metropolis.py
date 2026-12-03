@@ -10,7 +10,7 @@ import pyblock
 
 alpha = 0.1
 
-alg = "Trial" #Parameter to control witch script I am using
+alg = "Opt_r" #Parameter to control witch script I am using
 
 r_ini = np.array([1/np.sqrt(2 *alpha),1/np.sqrt(2 *alpha),1/np.sqrt(2 *alpha)])  #Initial vector of Metropolis random walk algorithm. 
 
@@ -19,7 +19,7 @@ kappa = 0
 
 s_siz = 2 #Step size 
 
-Steps = 30000 #Number of steps in wich I do measures
+Steps = 300000 #Number of steps in wich I do measures
 
 Eq_percentaje = 15 # Wich percentaje of steps 
 mode = "g"
