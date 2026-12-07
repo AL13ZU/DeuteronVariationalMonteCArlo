@@ -8,23 +8,22 @@ import pyblock
 
 #PArameters
 
-alpha = 0.1
+alpha = 0.10755511022044087
 
-alg = "Opt_r" #Parameter to control witch script I am using
+alg = "Opt_b,k" #Parameter to control witch script I am using
 
 r_ini = np.array([1/np.sqrt(2 *alpha),1/np.sqrt(2 *alpha),1/np.sqrt(2 *alpha)])  #Initial vector of Metropolis random walk algorithm. 
 
-b = 0
-kappa = 0
+b = 0.5092
+kappa = 0.5607
 
-s_siz = 2 #Step size 
+s_siz = 2 # s_siz = np.sqrt((1.1 / kappa)**2 + 1.1 * b / kappa) #Step size 2 with the alpha
 
-Steps = 300000 #Number of steps in wich I do measures
+Steps = 1000000 #Number of steps in wich I do measures
 
 Eq_percentaje = 15 # Wich percentaje of steps 
 mode = "g"
 
-k = 5  #Optimul k (remember block size is 2^k)
 
 def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I convert this into a function to use it in the alpha optimization
 
@@ -102,22 +101,31 @@ if __name__ == "__main__":
 
     #PLOT AND TREATMENT OF RESULTS
 
-    f.plot_energy(Energy, Steps, alpha,alg) #I plot energy to see if I have reached equilibrium
-    f.plot_acceptance(Acceptance, Steps, alpha,alg) #I plot acceptance to see if it is between 40 and 60 %
+    f.plot_energy(Energy, Steps, kappa,alg) #I plot energy to see if I have reached equilibrium
+    f.plot_acceptance(Acceptance, Steps, kappa,alg) #I plot acceptance to see if it is between 40 and 60 %
 
 
     #I do the block analysis with pyblock
 
     E_block = pyblock.blocking.reblock(Energy)
-    f.plot_blockAnalysis(E_block,alpha,alg) #Plot of the error in function of the block size to stimate the optimun
+    f.plot_blockAnalysis(E_block,alpha,alg) #Plot of the error in function of the block size
 
+
+    k = pyblock.blocking.find_optimal_block(Steps, E_block) #I automaticly calculate optimal k instead of doing it manualy 
+    k_opt = int(k[0])
+    
+  
+
+    
     #THe final result is the energy and error of the block analisys with the block size that converges
     e = 3 * f.C * alpha - f.V0 * ((2 * alpha) / (2 * alpha + f.R0**-2)) ** (3 / 2)
 
+    
     print(
-        "Estimated energy:", E_block[k].mean,
-        "+/-", E_block[k].std_err,
-        "with alpha =", alpha, "\n",
+        "Estimated energy:", E_block[k_opt].mean,
+        "+/-", E_block[k_opt].std_err,
+        "with alpha =", alpha, 
+        "and k", k, "\n",
 
         "Analitical energy:", e
     )

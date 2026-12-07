@@ -30,10 +30,7 @@ Error_Energy_alpha = np.empty(len(alpha)) #Store error
 N_eff = np.empty(len(alpha))
 
 
-b_ini = 0 #I put this so variables are declared when calling metropolis
-k_ini = 0
-b_step = 0.1
-k_step = 0.1
+
 
 r_ini = np.array([1/np.sqrt(2 *alpha_0),1/np.sqrt(2 *alpha_0),1/np.sqrt(2 *alpha_0)]) 
 s_siz = 0.75 / np.sqrt(alpha_0)
@@ -41,7 +38,7 @@ s_siz = 0.75 / np.sqrt(alpha_0)
 
 
 #CORRELATED SAMPLING ALGPRITHM
-_,Acceptance,Distance = m.Metropolis(alpha_0,r_ini,b_ini,k_ini,s_siz,M_steps,Eq_percentaje, mode)
+_,Acceptance,Distance = m.Metropolis(alpha_0,r_ini,0,0,s_siz,M_steps,Eq_percentaje, mode)
 #I run one time metropolis with the alpha that I want and store the distances
 
 print(f"alpha_0={alpha_0} finished | acc={Acceptance[M_steps//2]:.3f}")
