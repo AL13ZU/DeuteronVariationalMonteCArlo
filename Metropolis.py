@@ -10,7 +10,7 @@ import pyblock
 
 alpha = 0.10755511022044087
 
-alg = "Opt_b,k" #Parameter to control witch script I am using, or Opt_alpha or Opt_b,k
+alg = "Opt_alpha" #Parameter to control witch script I am using, or Opt_alpha or Opt_b,k
 
 b = 0.5092
 kappa = 0.5607
@@ -20,7 +20,7 @@ s_siz = 2 # s_siz = np.sqrt((1.1 / kappa)**2 + 1.1 * b / kappa) #Step size 2 wit
 Steps = 1000000 #Number of steps in wich I do measures
 
 Eq_percentaje = 15 # Wich percentaje of steps 
-mode = "k"
+mode = "g"
 
 autoSelection = True #Autoselection of step size and r_ini
 
@@ -48,8 +48,6 @@ def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I con
 
     #METROPOLIS ALGORITHM 
 
-    ## FIRST I SHOULD CHECK THAN IN THE INITIAL STATE THE WAVEFUNCTION IS NOT TOO SMALL
-
 
     #FIRST I DO EQUILIBRIUM STEPS. APROX 15% OF TOTAL STEPS WITHOUT MEASURES
     for i in range(Steps_eq):
@@ -57,16 +55,6 @@ def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I con
         r_prop = r_ini + f.delta_f(s_siz) #I porpose this vector
 
         
-        # #Calculate module of wavefunction
-        # w_old = f.wavefunction_f(r_ini, alpha, mode,b,kappa)
-        # w_new = f.wavefunction_f(r_prop, alpha, mode,b,kappa)
-
-        # Mod_new = w_new*w_new
-        # Mod_old = w_old*w_old
-
-        # #Calculate ratio
-        # ratio = Mod_new / Mod_old
-        # ""
 
         #I CALCULATE RATIO SUBSTRACTING EXPONENTS TO PREVENT UNDERFLOW
     
