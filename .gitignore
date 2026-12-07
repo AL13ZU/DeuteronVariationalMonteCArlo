@@ -12,6 +12,7 @@ PDF/
 
 
 # Generated plots
+*.png
 AcceptancePlot_*.png
 BlockAnalisys_*.png
 EnrgyPlot_*.png

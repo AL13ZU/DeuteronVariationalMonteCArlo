@@ -44,6 +44,14 @@ def energy (alpha, r, mode = "g" , b = 0, k = 0):
         return -C * bracket - V0 * np.exp(-((mod / R0) ** 2))
         
 
+def rootSquareRadius (r2):
+    """Input, distance array, output the root square radius"""
+    return np.sqrt(np.mean(r2))
+
+
+
+
+    
 
 #Functions for plotting
 def plot_blockAnalysis (E_block,alpha,alg):
@@ -106,3 +114,22 @@ def plot_EvsAlpha(Energy, E_errors, alpha, show_theoretical = False, alg = ""):
     plt.grid(True, alpha=0.3)
     plt.savefig(f"EvsAlpha_{alg}.png", dpi=300, bbox_inches="tight") 
     plt.close()
+
+def plot_r(r2, r_rms,alpha, alg):
+
+    Funct = np.sqrt(r2)   
+    #I calculate the max and min distance to sat scale
+
+    
+    #Funct = [r/ (4 *np.pi* r *r) for r in Funct] #I divide by that factor to obtain the probability distribution, bcs the sample does not have into account that a bigger r has a bigger shell where the point can land
+    r_min = np.nanmin(Funct)
+    r_max = np.nanmax(Funct)
+    plt.hist(Funct, bins = 50, range = (r_min,r_max),density = True,alpha=0.75, edgecolor="black",linewidth=0.4)#Density true to normalize
+    plt.xlabel("r. Proton distance")
+    plt.ylabel("Frequency")
+
+    plt.axvline(r_rms,color="crimson",linestyle="--",linewidth=2.0,zorder=5,label=rf"RMS radius = {r_rms:.3f} fm") #Plot the reference line with root means square
+    plt.legend()
+    plt.savefig(f"HistogramR_{alg}_{alpha}.png")
+    plt.close()
+    

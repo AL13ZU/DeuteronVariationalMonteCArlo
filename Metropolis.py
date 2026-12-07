@@ -10,9 +10,7 @@ import pyblock
 
 alpha = 0.10755511022044087
 
-alg = "Opt_b,k" #Parameter to control witch script I am using
-
-r_ini = np.array([1/np.sqrt(2 *alpha),1/np.sqrt(2 *alpha),1/np.sqrt(2 *alpha)])  #Initial vector of Metropolis random walk algorithm. 
+alg = "Opt_b,k" #Parameter to control witch script I am using, or Opt_alpha or Opt_b,k
 
 b = 0.5092
 kappa = 0.5607
@@ -22,7 +20,21 @@ s_siz = 2 # s_siz = np.sqrt((1.1 / kappa)**2 + 1.1 * b / kappa) #Step size 2 wit
 Steps = 1000000 #Number of steps in wich I do measures
 
 Eq_percentaje = 15 # Wich percentaje of steps 
-mode = "g"
+mode = "k"
+
+autoSelection = True #Autoselection of step size and r_ini
+
+rini = 1
+s_size = 1
+
+
+
+if mode == "g" and autoSelection:
+    s_siz = 0.75 / np.sqrt(alpha) #I divide by alpha to make the step comparable to wavefunctiontypical distance. By trial and error 0.75 is the best parameter to mantain acceptance in 0.5
+    r_ini = np.array([s_siz,0,0])  #Initial vector of Metropolis random walk algorithm. 
+elif autoSelection:
+    s_siz = np.sqrt((1.1 / kappa)**2 + 1.1 * b / kappa) #I try this step size that seems to work, changing it with k and b to mantain the acceptance in each step
+    r_ini = np.array([s_siz, 0.0, 0.0])
 
 
 def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I convert this into a function to use it in the alpha optimization
@@ -101,8 +113,8 @@ if __name__ == "__main__":
 
     #PLOT AND TREATMENT OF RESULTS
 
-    f.plot_energy(Energy, Steps, kappa,alg) #I plot energy to see if I have reached equilibrium
-    f.plot_acceptance(Acceptance, Steps, kappa,alg) #I plot acceptance to see if it is between 40 and 60 %
+    f.plot_energy(Energy, Steps, alpha,alg) #I plot energy to see if I have reached equilibrium
+    f.plot_acceptance(Acceptance, Steps, alpha,alg) #I plot acceptance to see if it is between 40 and 60 %
 
 
     #I do the block analysis with pyblock
@@ -113,19 +125,27 @@ if __name__ == "__main__":
 
     k = pyblock.blocking.find_optimal_block(Steps, E_block) #I automaticly calculate optimal k instead of doing it manualy 
     k_opt = int(k[0])
-    
-  
 
-    
+
+
+    r2 = np.sum(Distance**2, axis =1) #I calculate the distance sum the squared coordinates across axis 1
+
+    r_rms = f.rootSquareRadius(r2)
+
+    print("Root mean squared radius =", r_rms, "\n")
+
+    f.plot_r(r2,r_rms,alpha,alg)
+
     #THe final result is the energy and error of the block analisys with the block size that converges
-    e = 3 * f.C * alpha - f.V0 * ((2 * alpha) / (2 * alpha + f.R0**-2)) ** (3 / 2)
 
+    if mode == "g":
+        e = 3 * f.C * alpha - f.V0 * ((2 * alpha) / (2 * alpha + f.R0**-2)) ** (3 / 2)
+        print(
+            "Estimated energy:", E_block[k_opt].mean, "+/-", E_block[k_opt].std_err,"with alpha =", alpha, "and k", k, "\n",
+            "Analitical energy:", e
+        )
+    else:
+        print(
+            "Estimated energy:", E_block[k_opt].mean, "+/-", E_block[k_opt].std_err,"with kappa and b =", kappa," ",b ,"and k", k, "\n"
+        )
     
-    print(
-        "Estimated energy:", E_block[k_opt].mean,
-        "+/-", E_block[k_opt].std_err,
-        "with alpha =", alpha, 
-        "and k", k, "\n",
-
-        "Analitical energy:", e
-    )

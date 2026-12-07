@@ -39,6 +39,10 @@ con b,k hago lo mismo, busco, veo donde la energia es menos k 0, ploteo
 y en el plot veo donde esta el mínimo. Sabiendo el mínimo ejecuto el programa de correlated sampling alrrededor del minimo
 
 
+Si el histograma no funciona HACER el histograma y luego dividir entre 4 pi
+
+JUSTIFFICAR PORQUE HAGO 0.75 Y 1.1 SQRT DE ALPHA O K Y BETA EN MIS BUCLECITOS THE OPT ALPHA, METROPOLIS...
+
 
 ALGORITMO CON MAS DE UN WALKER
 Vectorizing your Metropolis sampler replaces a single 3D position vector of shape (3,) with a 2D array of shape (n_walkers, 3) where every row is an independent walker. Because NumPy runs array operations in compiled C loops, moving 100 walkers for 10,000 steps ($10^6$ total samples) takes under 1 second instead of tens of seconds.1. How the Vectorization WorksThree key changes turn a single-walker loop into a multi-walker array simulation:2D Position Matrix ((n_walkers, 3)): Instead of updating r_ini one vector at a time, pos holds all walker coordinates simultaneously. Computing $r^2 = x^2 + y^2 + z^2$ for all walkers at once is simply r2 = np.sum(pos * pos, axis=1), returning a 1D array of length n_walkers.Log-Probability Acceptance: Instead of dividing $\vert{}\psi_{\text{new}}\vert{}^2 / \vert{}\psi_{\text{old}}\vert{}^2$ (which can underflow to 0.0 if a walker starts far from the origin), compute $\ln \psi(r)$ and accept whenever:$$\ln(u) < 2\big[\ln\psi(r_{\text{prop}}) - \ln\psi(r_{\text{curr}})\big], \qquad u \sim \text{Uniform}(0, 1)$$Boolean Masking (No if Statements): Comparing two 1D arrays of length n_walkers produces a boolean mask accept ([True, False, True, ...]). Writing pos[accept] = prop[accept] updates only the accepted walkers in a single vectorized operation.2. Updated Functions.py (Vectorized + Part B Fix)This version vectorizes both trial wave functions and fixes two bugs from your earlier energy() function: computing $s = \sqrt{r^2 + b^2}$ automatically inside the function and using the decay parameter (param, which represents $\alpha$ for "g" and $\kappa$ for "s") directly so it never defaults to zero.   Pythonimport numpy as np
