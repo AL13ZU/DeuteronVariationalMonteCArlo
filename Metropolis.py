@@ -49,6 +49,8 @@ def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I con
     #METROPOLIS ALGORITHM 
 
 
+   # Energy_equilibrium = np.empty(Steps_eq)#Code to show energy evolution plots and diferent in equilibrium. Dont use it normaly
+
     #FIRST I DO EQUILIBRIUM STEPS. APROX 15% OF TOTAL STEPS WITHOUT MEASURES
     for i in range(Steps_eq):
 
@@ -67,6 +69,7 @@ def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I con
         elif ratio>f.rng.uniform(0,1):
             r_ini = r_prop #Accept
 
+       # Energy_equilibrium[i]= f.energy(alpha,r_ini, mode, b,kappa) #Code to show energy evolution plots and diferent in equilibrium. Dont use it normaly
         
         #NOW I DO THE MEASURES
 
@@ -91,18 +94,20 @@ def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I con
          Energy[i] = f.energy(alpha,r_ini, mode, b,kappa)
          Acceptance[i] = S_acc / (i+1) #I store acceptance. I sum 1 to i because it starts in 0 in the first step
          Distance[i] = r_ini
-    return Energy, Acceptance, Distance
+    return Energy, Acceptance, Distance #Add Energy_equilibrium if I want to see full energy evolution
 
 
 
 
 if __name__ == "__main__":
-    Energy, Acceptance, Distance = Metropolis(alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode)
+    Energy, Acceptance, Distance = Metropolis(alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode) #Add Energy_equilibrium if I want to see full energy evolution
+
+    #Energy = np.concatenate((Energy_equilibrium, Energy))
 
     #PLOT AND TREATMENT OF RESULTS
 
-    f.plot_energy(Energy, Steps, alpha,alg) #I plot energy to see if I have reached equilibrium
-    f.plot_acceptance(Acceptance, Steps, alpha,alg) #I plot acceptance to see if it is between 40 and 60 %
+    f.plot_energy(Energy, alpha,alg) #I plot energy to see if I have reached equilibrium
+    f.plot_acceptance(Acceptance, alpha,alg) #I plot acceptance to see if it is between 40 and 60 %
 
 
     #I do the block analysis with pyblock

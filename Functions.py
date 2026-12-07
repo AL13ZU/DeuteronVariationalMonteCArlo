@@ -73,10 +73,10 @@ def plot_blockAnalysis (E_block,alpha,alg):
     plt.savefig(f"BlockAnalisys_alpha_{alpha}_{alg}.png", dpi=300, bbox_inches="tight") 
     plt.close()
 
-def plot_energy(Energy,Steps, alpha, alg):
+def plot_energy(Energy, alpha, alg):
     e_ref = 3 * C * alpha - V0 * ((2 * alpha) / (2 * alpha + R0**-2)) ** (3 / 2) #Reference enegy with eq 11 of the instructions document
 
-    plt.plot(np.arange(Steps), Energy, label="VMC Energy")
+    plt.plot(np.arange(len(Energy)), Energy, label="VMC Energy")
     plt.axhline(e_ref, color="red", linestyle="--", label=f"Ref: {e_ref:.4f}")
     plt.xlabel("Variational MC step")
     plt.ylabel("Local Energy")
@@ -87,8 +87,8 @@ def plot_energy(Energy,Steps, alpha, alg):
     plt.close()
  
 
-def plot_acceptance(Acceptance, Steps, alpha,alg):
-    plt.plot(np.arange(Steps),Acceptance, marker="o")
+def plot_acceptance(Acceptance, alpha,alg):
+    plt.plot(np.arange(len (Acceptance)),Acceptance, marker="o")
     plt.xlabel("Variational MC step")
     plt.ylabel("Acceptance")
     plt.title(f"Acceptance evolution with iterations with alpha = {alpha}")
@@ -129,7 +129,7 @@ def plot_r(r2, r_rms,alpha, alg):
     plt.ylabel("Frequency")
 
     plt.axvline(r_rms,color="crimson",linestyle="--",linewidth=2.0,zorder=5,label=rf"RMS radius = {r_rms:.3f} fm") #Plot the reference line with root means square
-    plt.legend()
+    plt.legend(loc="upper right")
     plt.savefig(f"HistogramR_{alg}_{alpha}.png")
     plt.close()
     
