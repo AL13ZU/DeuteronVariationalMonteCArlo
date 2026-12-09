@@ -10,7 +10,8 @@ PDF/
 
 *.txt
 
-
+Notas.txt
+Requeriments.txt
 # Generated plots
 *.png
 AcceptancePlot_*.png
