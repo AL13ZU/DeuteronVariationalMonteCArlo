@@ -20,7 +20,7 @@ mode = "g"
 
 show_theoretical = False
 
-Eq_percentaje = 15 # Wich percentaje of steps 
+Eq_percentaje = 10 # Wich percentaje of steps 
 
 
 #Auxiliar variables

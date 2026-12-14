@@ -29,7 +29,7 @@ Energy_alpha = np.empty(len(alpha)) #Store info of energy of each alpha
 Error_Energy_alpha = np.empty(len(alpha)) #Store error
 
 #I use same variables than in optimization of r with only one alpha bcs in metropolis.py I am reaching correctly to equilibrium with this parameters
-Eq_percentaje = 15 # Wich percentaje of steps 
+Eq_percentaje = 10 # Wich percentaje of steps 
 
 
 b_ini = 0 #I put this so variables are declared when calling metropolis

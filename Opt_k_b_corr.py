@@ -34,7 +34,7 @@ s_siz_b = (b_end -b_ini) // N_b_changes
 s_siz_k = (k_end -k_ini) // N_k_changes
 
 
-Eq_percentaje = 15 # Wich percentaje of steps 
+Eq_percentaje = 10 # Wich percentaje of steps 
 
 
 # I define the grid

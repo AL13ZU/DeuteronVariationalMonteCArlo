@@ -19,7 +19,7 @@ s_siz = 2 # s_siz = np.sqrt((1.1 / kappa)**2 + 1.1 * b / kappa) #Step size 2 wit
 
 Steps = 1000000 #Number of steps in wich I do measures
 
-Eq_percentaje = 15 # Wich percentaje of steps 
+Eq_percentaje = 10 # Wich percentaje of steps 
 mode = "g"
 
 autoSelection = True #Autoselection of step size and r_ini
@@ -27,11 +27,12 @@ autoSelection = True #Autoselection of step size and r_ini
 rini = 1
 s_siz = 1
 
-Numerical_Calculation = False #Parameter to calculate numerical 1D solution of radial wavefunction
+Numerical_Calculation = True #Parameter to calculate numerical 1D solution of radial wavefunction
 
 
 if mode == "g" and autoSelection:
-    s_siz = 0.75 / np.sqrt(alpha) #I divide by alpha to make the step comparable to wavefunctiontypical distance. By trial and error 0.75 is the best parameter to mantain acceptance in 0.5
+    s_siz = 0.75 / np.sqrt(alpha) #I divide by alpha to make the step comparable to wavefunctiontypical distance. 
+    #By trial and error 0.75 is the best parameter to mantain acceptance in 0.5
     r_ini = np.array([s_siz,0,0])  #Initial vector of Metropolis random walk algorithm. 
 elif autoSelection:
     s_siz = np.sqrt((1.1 / kappa)**2 + 1.1 * b / kappa) #I try this step size that seems to work, changing it with k and b to mantain the acceptance in each step
@@ -144,20 +145,22 @@ if __name__ == "__main__":
         )
     
     if Numerical_Calculation == True:
-        nPoints = 1000
-        rMin = 0.01
-        rMax = 10
+        nPoints = 5000
+        rMin = 0.0
+        rMax = 50
         r = np.linspace (rMin,rMax,nPoints) #I generate an r Grid
-        L = (rMax- rMin)/nPoints #L is the grid separation
+        L = r[1] -r[0] #L is the grid separation
 
-        #Using discretization of distance and derivation aproximations I can express eq with a H matrix
-        diag = (2.0 * f.C) / (L**2) + -f.V0 * np.exp(-(r**2) / (f.R0**2)) #I calculate the diagonal of matrix
-        rest = np.full(len(r) - 1, -f.C / (L**2)) #I calculate off fiagonal of matrix
+        
+        #Now I do radial 1D solution of H
+        s = np.sqrt(r**2 + b**2)
+        waveefunct2 = np.exp(-2.0 * kappa * s)  #Squared wavefunction
 
-        H = np.diag(diag) + np.diag(rest, k=1) + np.diag(rest, k=-1)#Create the Hamiltonian matrix with the 3 diagonals and rest 0
+        # I calculate the local energy. I not use the function of before to use numpy arrays optimization
+        E_loc = -f.C * ((kappa**2 * r**2) / (s**2) - (kappa * b**2) / (s**3) - (2.0 * kappa) / s) -f.V0 * np.exp(-(r**2) / (f.R0**2))
+       
 
-        eigenvals,eigenvects = eigh(H) #Fint eigenvalues of hamiltonian (energy)
-
-        sol = np.min(eigenvals)
-        print("Numerical calculation is:", sol)
-
+        # I calculate the integrals, I sum all the values in numerator and denominator
+        weight = (r**2) * waveefunct2
+        E_expect = np.sum(weight * E_loc)  / np.sum(weight) 
+        print("Numerical energy woth the equaiton", E_expect)

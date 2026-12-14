@@ -55,7 +55,7 @@ for i, kappa in enumerate(kappa_vals): #Use enumerate to keep track of kappa val
         k_opt = int(k[0])
 
         if i == 3 & j == 3:
-            f.plot_energy(E,M_steps,0,"E_b_k")
+            f.plot_energy(E,0,"E_b_k")
 
         Energy[i, j]   = E_block[k_opt].mean
         Error[i, j] = E_block[k_opt].std_err
