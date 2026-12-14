@@ -3,7 +3,7 @@
 import numpy as np
 import Functions as f
 import pyblock 
-
+from scipy.linalg import eigh
 
 
 #PArameters
@@ -25,8 +25,9 @@ mode = "g"
 autoSelection = True #Autoselection of step size and r_ini
 
 rini = 1
-s_size = 1
+s_siz = 1
 
+Numerical_Calculation = False #Parameter to calculate numerical 1D solution of radial wavefunction
 
 
 if mode == "g" and autoSelection:
@@ -142,3 +143,21 @@ if __name__ == "__main__":
             "Estimated energy:", E_block[k_opt].mean, "+/-", E_block[k_opt].std_err,"with kappa and b =", kappa," ",b ,"and k", k, "\n"
         )
     
+    if Numerical_Calculation == True:
+        nPoints = 1000
+        rMin = 0.01
+        rMax = 10
+        r = np.linspace (rMin,rMax,nPoints) #I generate an r Grid
+        L = (rMax- rMin)/nPoints #L is the grid separation
+
+        #Using discretization of distance and derivation aproximations I can express eq with a H matrix
+        diag = (2.0 * f.C) / (L**2) + -f.V0 * np.exp(-(r**2) / (f.R0**2)) #I calculate the diagonal of matrix
+        rest = np.full(len(r) - 1, -f.C / (L**2)) #I calculate off fiagonal of matrix
+
+        H = np.diag(diag) + np.diag(rest, k=1) + np.diag(rest, k=-1)#Create the Hamiltonian matrix with the 3 diagonals and rest 0
+
+        eigenvals,eigenvects = eigh(H) #Fint eigenvalues of hamiltonian (energy)
+
+        sol = np.min(eigenvals)
+        print("Numerical calculation is:", sol)
+
