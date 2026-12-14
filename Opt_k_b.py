@@ -2,6 +2,7 @@ import numpy as np
 import pyblock
 import Functions as f
 import Metropolis as m
+# ==================== PARAMETERS TO CHANGE ====================
 #PArameters
 
 
@@ -19,15 +20,18 @@ M_steps = 100000
 
 mode = "k"
 
+Eq_percentaje = 10 # Wich percentaje of steps 
 
 
+
+
+# ==================== AUXILIARY VARIABLES ====================
 #Auxiliar variables
 
 s_siz_b = (b_end -b_ini) // N_b_changes
 s_siz_k = (k_end -k_ini) // N_k_changes
 
 
-Eq_percentaje = 15 # Wich percentaje of steps 
 
 
 # I define the grid
@@ -38,6 +42,7 @@ Energy   = np.empty((len(kappa_vals), len(b_vals))) #I create square grids for t
 Error = np.empty((len(kappa_vals), len(b_vals)))
 
 
+# ==================== CORE ALGORITHM ====================
 #I will change k, change b in loops and then let it reach to equilibrium
 
 for i, kappa in enumerate(kappa_vals): #Use enumerate to keep track of kappa value and index to store the info 
@@ -60,6 +65,7 @@ for i, kappa in enumerate(kappa_vals): #Use enumerate to keep track of kappa val
         Energy[i, j]   = E_block[k_opt].mean
         Error[i, j] = E_block[k_opt].std_err
 
+        # ==================== RESULTS ====================
         print(f"kappa={kappa:.2f}, b={b:.2f} | acc={Acceptance[M_steps//2]:.2f} | E={Energy[i, j]:.3f} +/- {Error[i, j]:.3f} MeV") #I print the acceptance in each step. As acceptance in long run is almost constant I select a value of accceptance array in the mid of the metropolis simulation
 
 

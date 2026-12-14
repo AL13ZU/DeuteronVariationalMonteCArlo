@@ -4,6 +4,7 @@ import Metropolis as m
 import pyblock 
 
 
+# ==================== PARAMETERS TO CHANGE ====================
 #PArametersm 
 
 alpha_ini = 0.09
@@ -23,6 +24,7 @@ show_theoretical = False
 Eq_percentaje = 10 # Wich percentaje of steps 
 
 
+# ==================== AUXILIARY VARIABLES ====================
 #Auxiliar variables
 alpha = np.linspace(alpha_ini, alpha_end, AlphaLoop_steps)
 Energy_alpha = np.empty(len(alpha)) #Store info of energy of each alpha
@@ -36,6 +38,8 @@ r_ini = np.array([1/np.sqrt(2 *alpha_0),1/np.sqrt(2 *alpha_0),1/np.sqrt(2 *alpha
 s_siz = 0.75 / np.sqrt(alpha_0)
 
 
+
+# ==================== CORE ALGORITHM ====================
 
 #CORRELATED SAMPLING ALGPRITHM
 _,Acceptance,Distance = m.Metropolis(alpha_0,r_ini,0,0,s_siz,M_steps,Eq_percentaje, mode)
@@ -69,8 +73,11 @@ for i, a in enumerate(alpha): #I calculate the weights for each alpha and only c
 
     Energy_alpha[i] =  E_block[k_opt].mean
     Error_Energy_alpha[i] = E_block[k_opt].std_err
-    #print(i)
 
+
+
+
+# ==================== RESULTS ====================
 f.plot_EvsAlpha(Energy_alpha, Error_Energy_alpha, alpha, show_theoretical,alg)
 
 best_i = np.argmin(Energy_alpha)

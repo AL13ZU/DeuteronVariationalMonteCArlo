@@ -2,11 +2,13 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
+# ==================== PARAMETERS TO CHANGE ====================
 #DEFINE UNIVERSAL CONSTANTS
 C = 41.47 #MeV fm^2
 R0 = 1.5 #fm
 V0 = 70.904 #MeV
 
+# ==================== AUXILIARY VARIABLES ====================
 #SELECT RANDOM DELTA VECTOR
 
 rng = np.random.default_rng() #Inizialize generator
@@ -16,6 +18,7 @@ def delta_f (s_size):
 
 
 
+# ==================== CORE ALGORITHM ====================
 #WAVEFUNCTION
 
 def ratio (r_ini, r_prop, alpha, mode = "g" , b = 0 , k = 0):
@@ -53,6 +56,7 @@ def rootSquareRadius (r2):
 
     
 
+# ==================== RESULTS ====================
 #Functions for plotting
 def plot_blockAnalysis (E_block,alpha,alg):
     """Plot of the error in function of the block size to estimate the optimun """

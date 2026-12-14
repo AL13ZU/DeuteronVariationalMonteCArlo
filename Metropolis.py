@@ -6,6 +6,7 @@ import pyblock
 from scipy.linalg import eigh
 
 
+# ==================== PARAMETERS TO CHANGE ====================
 #PArameters
 
 alpha = 0.10755511022044087
@@ -30,6 +31,7 @@ s_siz = 1
 Numerical_Calculation = True #Parameter to calculate numerical 1D solution of radial wavefunction
 
 
+# ==================== AUXILIARY VARIABLES ====================
 if mode == "g" and autoSelection:
     s_siz = 0.75 / np.sqrt(alpha) #I divide by alpha to make the step comparable to wavefunctiontypical distance. 
     #By trial and error 0.75 is the best parameter to mantain acceptance in 0.5
@@ -39,6 +41,7 @@ elif autoSelection:
     r_ini = np.array([s_siz, 0.0, 0.0])
 
 
+# ==================== CORE ALGORITHM ====================
 def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I convert this into a function to use it in the alpha optimization
 
     #Lists AND AUXILIAR VARIABLES to store measures
@@ -65,12 +68,14 @@ def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I con
         ratio = f.ratio(r_ini,r_prop,alpha,mode,b,kappa)
 
 
-        #METROPOLIS QUESTION: If ratio > 1 accept change, if not accept with certain porb (accept all changes that imporve porbability and some changes that made it worse)
+        #METROPOLIS QUESTION:
         if ratio > 1:
             r_ini = r_prop #Accept
         elif ratio>f.rng.uniform(0,1):
             r_ini = r_prop #Accept
 
+       # Energy_equilibrium[i]= f.energy(alpha,r_ini, mode, b,kappa) #Code to show energy evolution plots and diferent in equilibrium. Dont use it normaly
+        
        # Energy_equilibrium[i]= f.energy(alpha,r_ini, mode, b,kappa) #Code to show energy evolution plots and diferent in equilibrium. Dont use it normaly
         
         #NOW I DO THE MEASURES
@@ -84,7 +89,7 @@ def Metropolis (alpha, r_ini,b,kappa, s_siz, Steps, Eq_percentaje, mode): #I con
          ratio = f.ratio(r_ini,r_prop,alpha,mode,b,kappa)
          
 
-         #METROPOLIS QUESTION: If ratio > 1 accept change, if not accept with certain porb (accept all changes that imporve porbability and some changes that made it worse)
+         #METROPOLIS QUESTION: 
          if ratio > 1:
             r_ini = r_prop #Accept
             S_acc += 1 #Update number of steps accepted
@@ -106,7 +111,7 @@ if __name__ == "__main__":
 
     #Energy = np.concatenate((Energy_equilibrium, Energy))
 
-    #PLOT AND TREATMENT OF RESULTS
+# ==================== RESULTS ====================
 
     f.plot_energy(Energy, alpha,alg) #I plot energy to see if I have reached equilibrium
     f.plot_acceptance(Acceptance, alpha,alg) #I plot acceptance to see if it is between 40 and 60 %

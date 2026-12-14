@@ -4,6 +4,7 @@ import numpy as np
 import pyblock
 import Functions as f
 import Metropolis as m
+# ==================== PARAMETERS TO CHANGE ====================
 #PArameters
 
 
@@ -26,15 +27,16 @@ M_steps = 100000
 
 mode = "k"
 
+Eq_percentaje = 10 # Wich percentaje of steps 
 
 
+
+# ==================== AUXILIARY VARIABLES ====================
 #Auxiliar variables
 
 s_siz_b = (b_end -b_ini) // N_b_changes
 s_siz_k = (k_end -k_ini) // N_k_changes
 
-
-Eq_percentaje = 10 # Wich percentaje of steps 
 
 
 # I define the grid
@@ -48,6 +50,7 @@ Error = np.empty((len(kappa_vals), len(b_vals)))
 s_siz = np.sqrt((1.1 / kappa_0)**2 + 1.1 * b_0 / kappa_0) #I try this step size that seems to work, changing it with k and b to mantain the acceptance in each step
 r_ini = np.array([s_siz, 0.0, 0.0])  #I start in a point where wavefunction is not small
 
+# ==================== CORE ALGORITHM ====================
 #CORRELATED PROGRAM
 
 _,Acceptance,Distance = m.Metropolis(0,r_ini,b_0,kappa_0,s_siz,M_steps,Eq_percentaje, mode) #Precalculate r
@@ -61,7 +64,7 @@ for i, kappa in enumerate(kappa_vals): #Use enumerate to keep track of kappa val
     print(i)
     for j, b in enumerate(b_vals):
 
-        w = np.exp( 2*(kappa_0 *np.sqrt(r2+(b_0*b_0))- kappa *np.sqrt(r2+(b*b)))) #CALCULAR Y CAMBIAR EL WEIGHT
+        w = np.exp( 2*(kappa_0 *np.sqrt(r2+(b_0*b_0))- kappa *np.sqrt(r2+(b*b))))
         w_norm = w / np.sum(w) #I normalize it
 
         s = np.sqrt(r2+ b*b)
@@ -85,6 +88,7 @@ for i, kappa in enumerate(kappa_vals): #Use enumerate to keep track of kappa val
 
 
 
+# ==================== RESULTS ====================
 # --- Plot 2D grid with (kappa_0, b_0) marked ---
 fig, ax = plt.subplots(figsize=(9, 6), dpi=150)
 

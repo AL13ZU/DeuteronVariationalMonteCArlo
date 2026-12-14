@@ -4,6 +4,7 @@ import Metropolis as m
 import pyblock 
 
 
+# ==================== PARAMETERS TO CHANGE ====================
 #PArametersm 
 
 alpha_ini = 0.07
@@ -21,6 +22,12 @@ mode = "g"
 show_theoretical = True
 
 
+Eq_percentaje = 10 # Wich percentaje of steps 
+#I use same variables than in optimization of r with only one alpha bcs in metropolis.py I am reaching correctly to equilibrium with this parameters
+
+
+
+# ==================== AUXILIARY VARIABLES ====================
 #Auxiliar variables
 
 alpha = np.linspace(alpha_ini, alpha_end, AlphaLoop_steps)
@@ -28,8 +35,6 @@ alpha = np.linspace(alpha_ini, alpha_end, AlphaLoop_steps)
 Energy_alpha = np.empty(len(alpha)) #Store info of energy of each alpha
 Error_Energy_alpha = np.empty(len(alpha)) #Store error
 
-#I use same variables than in optimization of r with only one alpha bcs in metropolis.py I am reaching correctly to equilibrium with this parameters
-Eq_percentaje = 10 # Wich percentaje of steps 
 
 
 b_ini = 0 #I put this so variables are declared when calling metropolis
@@ -40,6 +45,7 @@ k_step = 0.1
 
 
 
+# ==================== CORE ALGORITHM ====================
 #LOOP TO OPTIMIZE ALPHA
 for i, a in enumerate(alpha): #I change alpha, and see optimun energy for that alpha, then change alpha again and find optimun and iterate
 
@@ -62,6 +68,7 @@ for i, a in enumerate(alpha): #I change alpha, and see optimun energy for that a
     print (f"alpha={a:.2f} | acc={Acceptance[M_steps//2]:.2f}" ) #I print the acceptance in each step. As acceptance in long run is almost constant I select a value of accceptance array in the mid of the metropolis simulation
 
 
+# ==================== RESULTS ====================
 f.plot_EvsAlpha(Energy_alpha, Error_Energy_alpha, alpha, show_theoretical)
 
 best_i = np.argmin(Energy_alpha)

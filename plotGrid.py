@@ -3,10 +3,14 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
 import numpy as np
 
+# ==================== PARAMETERS TO CHANGE ====================
 raw_data = """
 
 """
 
+
+
+# ==================== PLOT ====================
 # 1. Parse each line into (kappa, b, acc, E, error)
 pattern = re.compile(
     r"kappa\s*=\s*([+-]?\d*\.?\d+)\s*,\s*b\s*=\s*([+-]?\d*\.?\d+)\s*\|\s*"
@@ -34,11 +38,10 @@ for k_val, b_val, _, e_val, err_val in records:
     E_grid[i, j] = e_val
     Err_grid[i, j] = err_val
 
-# 3. Plot grid: blue = more negative, red = more positive, centered at 0 MeV
+
 fig, ax = plt.subplots(figsize=(9, 6), dpi=150)
 
 vmin, vmax = 0, 5
-# Use "Blues_r" so deeper negative values (-2 MeV) are dark blue and 0 MeV is light blue/white
 mesh = ax.pcolormesh(
     bs,
     kappas,
