@@ -17,8 +17,6 @@ alg = "Opt_alpha_corr" #Parameter to control witch script I am using
 
 M_steps = 1000000
 
-mode = "g"
-
 show_theoretical = False
 
 Eq_percentaje = 10 # Wich percentaje of steps 
@@ -36,6 +34,8 @@ N_eff = np.empty(len(alpha))
 
 r_ini = np.array([1/np.sqrt(2 *alpha_0),1/np.sqrt(2 *alpha_0),1/np.sqrt(2 *alpha_0)]) 
 s_siz = 0.75 / np.sqrt(alpha_0)
+
+mode = "g"
 
 
 

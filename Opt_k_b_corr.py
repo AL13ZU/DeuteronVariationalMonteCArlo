@@ -25,7 +25,6 @@ N_k_changes = 50
 
 M_steps = 100000
 
-mode = "k"
 
 Eq_percentaje = 10 # Wich percentaje of steps 
 
@@ -33,6 +32,9 @@ Eq_percentaje = 10 # Wich percentaje of steps
 
 # ==================== AUXILIARY VARIABLES ====================
 #Auxiliar variables
+
+
+mode = "k"
 
 s_siz_b = (b_end -b_ini) // N_b_changes
 s_siz_k = (k_end -k_ini) // N_k_changes
@@ -49,6 +51,7 @@ Error = np.empty((len(kappa_vals), len(b_vals)))
 
 s_siz = np.sqrt((1.1 / kappa_0)**2 + 1.1 * b_0 / kappa_0) #I try this step size that seems to work, changing it with k and b to mantain the acceptance in each step
 r_ini = np.array([s_siz, 0.0, 0.0])  #I start in a point where wavefunction is not small
+
 
 # ==================== CORE ALGORITHM ====================
 #CORRELATED PROGRAM

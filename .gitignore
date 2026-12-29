@@ -7,8 +7,11 @@ __pycache__/
 #PDF
 PDF/
 
+*.rar
 
-*.txt
+PREGUNTAS.txt
+RESULT.txt
+
 
 Notas.txt
 Requeriments.txt

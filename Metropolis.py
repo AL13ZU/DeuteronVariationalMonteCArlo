@@ -156,6 +156,18 @@ if __name__ == "__main__":
         r = np.linspace (rMin,rMax,nPoints) #I generate an r Grid
         L = r[1] -r[0] #L is the grid separation
 
+        #NUMERICAL MODEL BENCHMARK. SOLVING OF THE REDUCED RADIAL EQUATION
+
+        #Using discretization of distance and derivation aproximations I can express eq with a H matrix
+        diag = (2.0 * f.C) / (L**2) + -f.V0 * np.exp(-(r**2) / (f.R0**2)) #I calculate the diagonal of matrix
+        rest = np.full(len(r) - 1, -f.C / (L**2)) #I calculate off fiagonal of matrix
+
+        H = np.diag(diag) + np.diag(rest, k=1) + np.diag(rest, k=-1)#Create the Hamiltonian matrix with the 3 diagonals and rest 0
+
+        eigenvals,eigenvects = eigh(H) #Fint eigenvalues of hamiltonian (energy)
+
+        sol = np.min(eigenvals)
+        print("Numerical calculation is:", sol)
         
         #Now I do radial 1D solution of H
         s = np.sqrt(r**2 + b**2)

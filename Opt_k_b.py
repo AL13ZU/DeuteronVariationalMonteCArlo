@@ -18,7 +18,6 @@ N_k_changes = 10
 
 M_steps = 100000
 
-mode = "k"
 
 Eq_percentaje = 10 # Wich percentaje of steps 
 
@@ -40,6 +39,8 @@ kappa_vals     = np.linspace(k_ini, k_end, N_k_changes)
 
 Energy   = np.empty((len(kappa_vals), len(b_vals))) #I create square grids for the energy and the errors
 Error = np.empty((len(kappa_vals), len(b_vals)))
+
+mode = "k"
 
 
 # ==================== CORE ALGORITHM ====================

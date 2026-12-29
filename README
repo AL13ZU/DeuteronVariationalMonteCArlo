@@ -1,0 +1,86 @@
+# DEUTERON VARIATIONAL MONTE CARLO SIMULATION
+
+Simplified deuteron simulation.
+
+Check requirements.txt
+
+
+
+## Executable Files
+NOTE: PARAMETERS ARE CHANGED FROM THE PYTHON SCRIPTS
+NOTE:Each script has to be executed individually except from Functions.py to get the results
+
+### [Metropolis.py](Metropolis.py)
+
+Executes MC simulation with a specific alpha or b,k and returns energy and rms, acceptance, and block analysis plots
+
+#### Parameters
+
+- **Steps**: Metropolis steps (numer of r sampled)
+- **Equilibtium steps**: Percentaje of steps that are not measured to ensure equilibrium
+- **Mode**: "g" for gaussian wavefunction and "k" for optimized
+- **alg**: variable to change name of stored FileExistsError
+- **s_siz**: Metropolis steps are selected in a range of (-s_siz, +s_siz)
+- **autoselection**: True, automaticly calculates s_siz and r_ini, if false you have to manualy select them
+- **Numerical calculation**: True, does numerical calculation of hamiltonian in optimized wavefunction and numerical calculation benchmark of what the result should be, false dont does it
+
+### [Opt_alpha.py](Opt_alpha.py)
+
+Calculates energy of gaussian wavefunction for different alpha and gives back the minimun with a plot of the energy in function of alpha
+
+#### Parameters
+
+- **alpha_ini, alpha_end**: Initial and end values
+- **AlphaLoop_steps**: Number of different alphas calculated
+- **M_steps**: Steps in the metropolis sampling for each alpha
+- **show_theoretical**: shows theoretical curve in plot
+
+### [Opt_alpha_correlated.py](Opt_alpha_correlated.py)
+
+Same as Opt_alpha but with correlated sampling
+
+### [Opt_k_b.py](Opt_k_b.py)
+
+Calculates energy of a improved wavefunction in points with different k and b and returns where the minimun is.
+
+#### Parameters
+
+- **N_b_changes , N_k_changes**: Number of b and k points evaluated
+
+### [Opt_k_b_corr.py](Opt_k_b_corr.py)
+
+Same as avobe but with correlated sampling and gives a grid plot.
+
+### [plotGrid.py](plotGrid.py)
+
+Algorithm made by gemini, insert raw data from the terminal output of Opt_k_b.py in indicated place and does a grid plot
+
+#### Parameters
+
+- **vMin, vMax**: values maximun and minimun showed in th eplot
+
+### [Functions.py](Functions.py)
+
+Contains constants, main measuring functions and plot functions
+
+### Summary of what each function does
+
+- **Metropolis.py**: Returns the energy and rms, acceptance, and block analysis plots.
+- **Opt_alpha.py**: Returns the minimum energy for the gaussian wavefunction and a plot of the energy in function of alpha.
+- **Opt_alpha_correlated.py**: Same as Opt_alpha but with correlated sampling.
+- **Opt_k_b.py**: Returns the point where the minimum energy is and calculates the energy of the improved wavefunction for different values of k and b.
+- **Opt_k_b_corr.py**: Gives a grid plot with correlated sampling.
+
+
+##Recomended workflow
+First start with gaussian wavefunction in Metropolis.py,
+trying different parameters until acceptance is the desired and the measures are only 
+made in equilibrium, (to do check energy evolution there is comented code in Metropolis.py with
+instructions to measure all the energys and see the full energy plot, to se the time it takes
+to reach equilibrium). After this check with the analytical value that the simulation is correct. 
+
+Then run a quickrun with Opt_alpha or Opt_k,b in a big range to see where is the minimun
+in energy, and then run the correlated versions in a smaller area near to the minimun to precisiely
+determine the optimun parameters.
+
+Finally run again Metropolis.py with optimun values.

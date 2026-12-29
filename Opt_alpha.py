@@ -17,7 +17,6 @@ alg = "Opt_alpha_zoom" #Parameter to control witch script I am using
 
 M_steps = 100000
 
-mode = "g"
 
 show_theoretical = True
 
@@ -30,18 +29,19 @@ Eq_percentaje = 10 # Wich percentaje of steps
 # ==================== AUXILIARY VARIABLES ====================
 #Auxiliar variables
 
+
 alpha = np.linspace(alpha_ini, alpha_end, AlphaLoop_steps)
 
 Energy_alpha = np.empty(len(alpha)) #Store info of energy of each alpha
 Error_Energy_alpha = np.empty(len(alpha)) #Store error
 
 
-
-b_ini = 0 #I put this so variables are declared when calling metropolis
+#I put this so variables are declared when calling metropolis
+b_ini = 0 
 k_ini = 0
 b_step = 0.1
 k_step = 0.1
-
+mode = "g"
 
 
 

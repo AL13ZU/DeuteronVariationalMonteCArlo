@@ -4,7 +4,10 @@ from matplotlib.colors import TwoSlopeNorm
 import numpy as np
 
 # ==================== PARAMETERS TO CHANGE ====================
+vmin, vmax = 0, 5
+
 raw_data = """
+#Paste data here
 
 """
 
@@ -41,7 +44,7 @@ for k_val, b_val, _, e_val, err_val in records:
 
 fig, ax = plt.subplots(figsize=(9, 6), dpi=150)
 
-vmin, vmax = 0, 5
+
 mesh = ax.pcolormesh(
     bs,
     kappas,
